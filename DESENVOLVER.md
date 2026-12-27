@@ -18,6 +18,7 @@ O site fica em `site/` e é publicado quando essa pasta muda. Depois de mexer em
 | Efeitos 3D (8) | `particles.js` | Todos vistos. Fumaça refeita (mais densa); nuvens somem aos poucos ao tocar o chão |
 | Objeto atrás da cena | `stage.js` (`liftOutline`, `grab`, `dragVertex`), `main.js` (`drawMask`) | Cubo atrás da igreja, um só contorno, 4 s: acompanha bem perto do momento marcado e desvia alguns pixels longe dele. Arrastar ponto, desfazer, refazer, "Ajustar o chão" e "Distância da câmera" certos. Distância muito errada faz o contorno escorregar fora do momento marcado (paralaxe, não é defeito) |
 | Exportar com tudo junto | `exporter.js` | 100 de 100 quadros, nenhum fora de sincronia com a prévia |
+| Programa instalado no Windows | `tests/exe_smoke.py` | No GitHub, Windows sem placa de vídeo: instalar, rastrear, efeitos, exportar com som, salvar e abrir |
 | Ampliar 1,5× e 2× | `exporter.js`, `main.js` | 2880×1620 e 3840×2160, só 0,4 s de vídeo |
 
 Também corrigido: abrir um projeto por cima de outro podia mostrar um erro de vídeo fechado.
@@ -27,8 +28,9 @@ O contorno é uma folha plana na distância da frente do objeto. Se a câmera de
 ### O que falta
 
 1. Medir a velocidade da reprodução num notebook comum e conferir `Instalar Prumo.cmd` no Windows.
-2. Testar som na exportação com esta versão (o Chromium do teste não grava AAC) e um vídeo de celular.
-3. Textos, transições, várias faixas e o app de Android (Redmi 14C primeiro).
+2. Testar com vídeo de celular.
+3. Em `app/main.py`, `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` não tem efeito: o pywebview define os próprios argumentos. Conferir a exportação com a janela minimizada e desligar `ALLOW_FILE_URLS`, que o Prumo não usa.
+4. Textos, transições, várias faixas e o app de Android (Redmi 14C primeiro).
 
 ## Mapa do código
 
