@@ -23,6 +23,8 @@ def main():
                           "--disable-background-timer-throttling --disable-renderer-backgrounding "
                           "--disable-backgrounding-occluded-windows")
     import webview
+    if os.environ.get("PRUMO_DEPURAR"):      # só para os testes: deixa o roteiro dirigir a janela
+        webview.settings["REMOTE_DEBUGGING_PORT"] = int(os.environ["PRUMO_DEPURAR"])
     st, _, url = server.start()
     st.window = webview.create_window("Prumo", url, width=1440, height=880, min_size=(1000, 640),
                                       background_color="#1b1c1a", text_select=False)

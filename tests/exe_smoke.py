@@ -25,24 +25,31 @@ def check(name, good, info=""):
 
 proc = None
 if exe:
-    env = {**os.environ, "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS":
-           f"--remote-debugging-port={PORT} --disable-background-timer-throttling --disable-renderer-backgrounding "
-           "--disable-backgrounding-occluded-windows --ignore-gpu-blocklist --enable-unsafe-swiftshader"}
+    env = {**os.environ, "PRUMO_DEPURAR": str(PORT)}
     proc = subprocess.Popen([exe], env=env)
 
 try:
     with sync_playwright() as pw:
-        page = None
+        page = last = None
         for _ in range(60):
             try:
                 br = pw.chromium.connect_over_cdp(cdp or f"http://127.0.0.1:{PORT}")
                 page = next((p for c in br.contexts for p in c.pages if "127.0.0.1" in p.url), None)
                 if page:
                     break
-            except Exception:   # noqa: BLE001 - a janela ainda está abrindo
-                pass
+            except Exception as e:   # noqa: BLE001 - a janela ainda está abrindo
+                last = e
             time.sleep(1)
-        check("abrir a janela", page)
+        if exe:
+            q = "Get-CimInstance Win32_Process -Filter \"name='msedgewebview2.exe'\" | Where-Object CommandLine -notmatch '--type=' | ForEach-Object CommandLine"
+            print("navegador:", subprocess.run(["powershell", "-NoProfile", "-Command", q], capture_output=True, text=True).stdout.strip()[:1500], flush=True)
+        if exe and not page:
+            subprocess.run(["powershell", "-NoProfile", "-Command", "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; "
+                            "$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; "
+                            f"[Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('{os.path.join(out, 'tela.png')}')"])
+        check("abrir a janela", page, last or "")
+        if not page:
+            raise SystemExit
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -92,6 +99,8 @@ try:
             const d = await api('project/open', { path: p }); await prumo.loadProject(d, d.path); return a === prumo.model.serialize() }""", prj)
         check("salvar e abrir o projeto", r)
         check("nenhum erro na tela", not errors, errors[:5])
+except SystemExit:
+    pass
 except Exception as e:   # noqa: BLE001
     check("roteiro", False, repr(e))
 finally:
