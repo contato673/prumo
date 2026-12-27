@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prumo: objetos 3D presos no seu vídeo</title>
+<meta name="description" content="Editor de vídeo grátis para Windows. O Prumo descobre como a câmera andou e prende objetos 3D, fogo, neve e fumaça dentro da cena.">
+<meta property="og:title" content="Prumo: objetos 3D presos no seu vídeo">
+<meta property="og:description" content="Editor de vídeo grátis para Windows, com rastreamento de câmera, objetos 3D, efeitos e remaster.">
+<meta property="og:image" content="img/3d-fogo.jpg">
+<meta name="theme-color" content="#14211a">
+<link rel="icon" href="img/prumo.svg" type="image/svg+xml">
+<link rel="preload" href="lib/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="fio" aria-hidden="true"><i></i><svg viewBox="0 0 44 60" width="34" height="46"><path d="M8 4h28v8H8z" fill="#ffb07f"/><path d="M8 12h28L22 58z" fill="#ff7a33"/><path d="M22 12h14L22 58z" fill="#d9581a"/></svg></div>
+
+<header>
+  <a class="marca" href="#topo"><svg viewBox="0 0 16 26" width="15" height="24" aria-hidden="true"><path d="M8 0v11" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 11h9L11 18l-3 7-3-7z" fill="#ff7a33"/></svg>Prumo</a>
+  <nav><a href="#como">Como funciona</a><a href="#efeitos">Efeitos</a><a href="#remaster">Remaster</a><a href="https://github.com/DONO/REPO">GitHub</a></nav>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="palco" id="palco">
+    <video src="img/cena.mp4" poster="img/original.jpg" muted loop playsinline preload="auto" aria-label="Vídeo aéreo de uma igreja num vale. Um prumo gigante gira em volta da torre e some atrás dela."></video>
+    <canvas></canvas>
+  </div>
+  <div class="texto">
+    <h1>Coloque objetos 3D dentro do seu vídeo</h1>
+    <p>O Prumo descobre como a câmera andou e prende tudo no lugar certo. O objeto passa até atrás das coisas, como o prumo gigante atrás desta torre.</p>
+    <a class="baixar" href="https://github.com/DONO/REPO/releases/latest/download/Prumo-Instalar.exe">Baixar para Windows</a>
+    <p class="nota" data-versao>Grátis. Windows 10 ou 11, 64 bits.</p>
+  </div>
+  <div class="escolha" id="escolha" hidden>
+    <p id="dica">Teste aqui: escolha um efeito e clique na grama.</p>
+    <div role="group" aria-labelledby="dica"></div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Do vídeo comum à cena pronta em quatro passos</h2>
+  <div class="dois">
+    <ol>
+      <li><h3>Escolha o vídeo</h3><p>Grave andando com a câmera. Corte o que sobra na linha do tempo.</p></li>
+      <li><h3>Rastreie a câmera</h3><p>Um clique. Dez segundos de vídeo levam cerca de meio minuto.</p></li>
+      <li><h3>Ponha o objeto na cena</h3><p>Use um modelo GLB seu, uma forma pronta ou o exemplo. Ele ganha sombra e pode se mexer.</p></li>
+      <li><h3>Salve em MP4</h3><p>O vídeo sai igual ao que você vê na tela, com o som original.</p></li>
+    </ol>
+    <img src="img/tela.jpg" width="1440" height="880" loading="lazy" alt="Tela do Prumo com o vídeo da igreja, fogo, neve e um pavilhão 3D na cena, e a linha do tempo embaixo.">
+  </div>
+</section>
+
+<section class="efeitos" id="efeitos">
+  <div class="vitrine"><img id="ef-a" src="img/3d-fogo.jpg" width="960" height="540" alt=""><img id="ef-b" src="img/3d-fogo.jpg" width="960" height="540" alt=""><span id="ef-nome" aria-live="polite">Fogo</span></div>
+  <div class="lista">
+    <h2>23 efeitos prontos</h2>
+    <h3>Dentro da cena, em 3D</h3><div role="group" aria-label="Efeitos 3D" id="g3"></div>
+    <h3>Na imagem toda</h3><div role="group" aria-label="Efeitos na imagem" id="g2"></div>
+  </div>
+</section>
+
+<section class="remaster" id="remaster">
+  <div class="legenda"><h2>Remaster: arraste e compare</h2><p>Limpa o ruído e melhora nitidez, luz e cor. Na hora de salvar, dá para ampliar até 2×. A ampliação não inventa detalhes que o vídeo não tem.</p></div>
+  <div class="compara" id="compara"><img src="img/original.jpg" width="1280" height="720" loading="lazy" alt="Quadro original do vídeo"><img class="depois" src="img/remaster.jpg" width="1280" height="720" loading="lazy" alt="O mesmo quadro remasterizado"><i></i><span>Original</span><span>Remaster</span>
+  <input id="corte" type="range" min="0" max="100" value="50" aria-label="Comparar original e remaster"></div>
+</section>
+
+<section class="saber">
+  <h2>Antes de baixar</h2>
+  <div class="tres">
+    <div><h3>Seus vídeos ficam com você</h3><p>Tudo roda no seu computador. O Prumo não envia vídeo nenhum para a internet e funciona sem conexão.</p></div>
+    <div><h3>O Windows vai avisar</h3><p>O instalador ainda não tem assinatura paga. Se aparecer "O Windows protegeu o computador", clique em "Mais informações" e em "Executar assim mesmo".</p></div>
+    <div><h3>O que ainda falta</h3><p>Textos, transições, várias faixas de vídeo e versão para celular. A câmera precisa andar: só girar ou dar zoom não basta para rastrear.</p></div>
+  </div>
+</section>
+
+<section class="fim">
+  <h2>Solte o prumo na sua cena</h2>
+  <div><a class="baixar" href="https://github.com/DONO/REPO/releases/latest/download/Prumo-Instalar.exe">Baixar para Windows</a>
+  <p data-versao>Grátis. Windows 10 ou 11, 64 bits.</p></div>
+</section>
+</main>
+
+<footer>
+  <p>Programa livre, com licença GPL 3. <a href="https://github.com/DONO/REPO">Ver o código</a> · <a href="https://github.com/DONO/REPO/blob/main/LICENCAS.md">Licenças</a> · <a href="https://github.com/DONO/REPO/issues">Contar um problema</a></p>
+  <p>Imagens feitas a partir de <a href="https://commons.wikimedia.org/w/index.php?search=Reformed+church+of+Davos+Frauenkirch+aerial+video">"Reformed church of Davos Frauenkirch, aerial video"</a>, de Capricorn4049, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>, com objetos e efeitos adicionados.</p>
+</footer>
+<script src="site.js"></script>
+<script type="module" src="cena.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+pycolmap==4.2.1
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pywebview==6.2.1
+pythonnet==3.2.1

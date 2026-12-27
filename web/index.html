@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prumo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand" aria-label="Prumo"><svg viewBox="0 0 16 26" width="13" height="21" aria-hidden="true"><path d="M8 0v11" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 11h9L11 18l-3 7-3-7z" fill="var(--accent)"/></svg>Prumo</div>
+  <span id="title" class="title"></span>
+  <div class="group">
+    <button id="open" class="quiet">Abrir</button>
+    <button id="save" class="quiet" title="Ctrl+S">Salvar</button>
+  </div>
+  <div class="group">
+    <button id="undo" class="quiet" title="Ctrl+Z">Desfazer</button>
+    <button id="redo" class="quiet" title="Ctrl+Y">Refazer</button>
+  </div>
+  <span class="grow"></span>
+  <button id="keys" class="quiet">Atalhos</button>
+</header>
+
+<main>
+  <aside id="steps" aria-label="Etapas"></aside>
+
+  <section id="viewer">
+    <div id="viewbar">
+      <div class="group" id="tools" role="group" aria-label="Ferramenta do objeto">
+        <button data-mode="translate" title="W">Mover</button>
+        <button data-mode="rotate" title="E">Girar</button>
+        <button data-mode="scale" title="R">Tamanho</button>
+      </div>
+      <span class="grow"></span>
+      <label class="check"><input type="checkbox" id="showGrid" checked>Chão</label>
+      <label class="check"><input type="checkbox" id="showPoints" checked>Pontos</label>
+      <button id="free" class="quiet" aria-pressed="false" title="F">Ver cena em 3D</button>
+    </div>
+    <div id="stagebox">
+      <canvas id="stage"></canvas>
+      <div id="welcome">
+        <h1>Coloque um objeto 3D dentro do seu vídeo</h1>
+        <p>Escolha uma gravação em que a câmera anda. O Prumo descobre o caminho dela e prende o objeto no lugar.</p>
+        <div class="row"><button class="primary" id="first">Escolher vídeo</button><button id="resume" hidden>Continuar de onde parei</button></div>
+      </div>
+      <div id="hint" role="status" hidden></div>
+    </div>
+    <div id="transport">
+      <span id="time" class="num">00:00.00</span>
+      <button id="toStart" title="Home" aria-label="Ir para o início"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+      <button id="prev" title="Seta esquerda" aria-label="Quadro anterior"><svg viewBox="0 0 16 16"><path d="M10.5 3v10L4 8z"/></svg></button>
+      <button id="play" class="play" title="Espaço" aria-label="Reproduzir"><svg viewBox="0 0 16 16"><path d="M4 2.5v11L13.5 8z"/></svg></button>
+      <button id="next" title="Seta direita" aria-label="Próximo quadro"><svg viewBox="0 0 16 16"><path d="M5.5 3v10L12 8z"/></svg></button>
+      <span id="total" class="num muted"></span>
+      <span class="grow"></span>
+      <button id="split" title="S">Cortar aqui</button>
+      <button id="remove" title="Delete">Remover</button>
+      <div class="group"><button id="zoomOut" aria-label="Diminuir zoom" title="Ctrl + roda do mouse">−</button><button id="zoomIn" aria-label="Aumentar zoom" title="Ctrl + roda do mouse">+</button></div>
+    </div>
+  </section>
+
+  <aside id="inspector" aria-label="Ajustes"></aside>
+</main>
+
+<footer><div id="names"></div><div id="timeline"></div></footer>
+
+<div id="toasts" role="alert"></div>
+<dialog id="busy"><h2></h2><p></p><progress max="1" value="0"></progress><div class="row"><span class="num grow"></span><button>Cancelar</button></div></dialog>
+<dialog id="help">
+  <h2>Atalhos</h2>
+  <dl>
+    <dt>Espaço</dt><dd>Reproduzir ou pausar</dd>
+    <dt>← →</dt><dd>Um quadro (com Shift, um segundo)</dd>
+    <dt>S</dt><dd>Cortar o clipe no cursor</dd>
+    <dt>Delete</dt><dd>Remover o que está selecionado</dd>
+    <dt>W · E · R</dt><dd>Mover, girar, mudar o tamanho</dd>
+    <dt>K</dt><dd>Gravar keyframe do objeto</dd>
+    <dt>F</dt><dd>Ver cena em 3D</dd>
+    <dt>Ctrl+Z · Ctrl+Y</dt><dd>Desfazer e refazer</dd>
+    <dt>Ctrl+S</dt><dd>Salvar</dd>
+  </dl>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
